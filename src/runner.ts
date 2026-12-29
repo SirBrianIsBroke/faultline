@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { defineConfig } from './config.js';
 import { runApiChecks } from './api-runner.js';
 import { runBrowserChecks } from './browser-runner.js';
 import { summarize, verdictFor } from './summary.js';
@@ -19,11 +20,12 @@ export async function runFaultline(
   config: FaultlineConfig,
   options: RunOptions = {},
 ): Promise<{ report: FaultlineReport; reportPath: string }> {
+  defineConfig(config);
   const runId = createRunId();
   const outputRoot = path.resolve(options.outputDirectory ?? '.faultline/runs');
   const runDirectory = path.join(outputRoot, runId);
   const artifactDirectory = path.join(runDirectory, 'artifacts');
-  await mkdir(runDirectory, { recursive: true });
+  await mkdir(runDirectory, { recursive: true, mode: 0o700 });
 
   const [browserChecks, apiChecks] = await Promise.all([
     runBrowserChecks(config, artifactDirectory),

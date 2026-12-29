@@ -15,6 +15,17 @@ describe('defineConfig', () => {
     expect(defineConfig(base)).toEqual(base);
   });
 
+  it('keeps artifacts and requests within the configured locations', () => {
+    const check = {
+      id: 'ledger', title: 'Ledger', description: 'Ledger', path: '/ledger',
+      severity: 'high' as const, maxDiffPercent: 1,
+    };
+    expect(() => defineConfig({ ...base, browser: [{ ...check, id: '../ledger' }] })).toThrow('filename-safe');
+    expect(() => defineConfig({ ...base, browser: [{ ...check, path: '//other.example' }] })).toThrow('origin');
+    expect(() => defineConfig({ ...base, baselineUrl: 'https://user:pass@example.com' })).toThrow('credentials');
+    expect(() => defineConfig({ ...base, stabilityRuns: 1.5 })).toThrow('stabilityRuns');
+  });
+
   it('rejects duplicate ids across browser and API checks', () => {
     expect(() => defineConfig({
       ...base,

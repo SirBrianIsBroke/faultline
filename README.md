@@ -49,6 +49,8 @@ npm run verify
 
 ## Define a suite
 
+Base URLs appear in reports. Use HTTP(S) URLs without credentials, query strings or fragments. Keep check paths on each origin. Check IDs double as screenshot filenames and accept up to 120 letters, digits, underscores, hyphens and interior dots.
+
 Faultline uses a typed configuration file. Browser checks combine interaction, behavior, and visual budgets. API checks combine schema, response drift, and latency budgets.
 
 ```ts
